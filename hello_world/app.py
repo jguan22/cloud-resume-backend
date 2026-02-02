@@ -4,6 +4,7 @@ import boto3
 dynamodb = boto3.resource('dynamodb')
 table = dynamodb.Table('cloud-resume-stats')
 
+# CI/CD Test
 def lambda_handler(event, context):
     # Update the item in DynamoDB
     response = table.update_item(
