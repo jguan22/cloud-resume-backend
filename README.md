@@ -1,5 +1,5 @@
 # Cloud Resume Challenge - Backend (AWS SAM)
-This repository contains the Serverless backend for a Cloud Resume project. It contains the Infrastructure as Code (IaC) and source code for the visitor counter API. Built with AWS SAM, this backend powers the dynamic portion of my Cloud Resume project.
+This repository contains the Serverless backend for a Cloud Resume project. It contains the **Infrastructure as Code (IaC)** and source code for the visitor counter API. Built with **AWS SAM**, this backend powers the dynamic portion of my Cloud Resume project.
 
 ---
 
@@ -20,7 +20,7 @@ The backend is designed to be cost-effective and highly scalable:
 * **samconfig.toml**: Stores deployment parameters like the stack name and AWS region.
 
 ## Deployment & Workflow
-This project uses the AWS SAM CLI to manage the lifecycle of this application.
+This project uses the **AWS SAM CLI** to manage the lifecycle of this application.
 
 ### 1. Build the Code
 This packages the Python dependencies and prepares the CloudFormation transform.
@@ -42,11 +42,11 @@ sam deploy
 [!TIP] Use sam logs -n CounterFunction --stack-name cloud-resume-backend --tail to see live traffic logs in your terminal.
 
 ## Technical Highlights
-CORS Configuration: The API is configured to allow requests from my resume frontend.
+* **CORS Configuration**: The API is configured to allow requests from my resume frontend.
 
-Atomic Counters: Uses the UpdateExpression='ADD #v :inc' to ensure the count is accurate even with simultaneous visitors.
+* **Atomic Counters**: Uses the UpdateExpression='ADD #v :inc' to ensure the count is accurate even with simultaneous visitors.
 
-Least Privilege: The Lambda function is granted only the minimum necessary permissions to access the DynamoDB table.
+* **Least Privilege**: The Lambda function is granted only the minimum necessary permissions to access the DynamoDB table.
 
 ## Live API Endpoint
 The backend is currently live at: https://sxhyoqf9nf.execute-api.us-east-1.amazonaws.com/Prod/counter
