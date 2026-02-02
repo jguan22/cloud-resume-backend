@@ -1,0 +1,41 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Cloud Resume Backend - Visitor Counter
+
+Globals:
+  Function:
+    Timeout: 3
+
+Resources:
+  # Database
+  VisitorTable:
+    Type: AWS::Serverless::SimpleTable
+    Properties: # Added this line
+      TableName: cloud-resume-stats
+      PrimaryKey:
+        Name: id
+        Type: String
+  
+  # Lambda function
+  CounterFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: hello_world/
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VisitorTable
+      Events:
+        GetCounter:
+          Type: Api
+          Properties:
+            Path: /counter
+            Method: get
+
+Outputs:
+  ApiUrl:
+    Description: "API Gateway endpoint URL"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/counter"
